@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREALITY - Premium 3D Printing Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        :root {
+            --primary-color: #ff6b00;
+            --primary-gradient: linear-gradient(135deg, #ff6b00, #ff8c33);
+            --secondary-color: #2c3e50;
+            --accent-color: #3498db;
+            --light-accent: #64b5f6;
+            --dark-accent: #1976d2;
+            --light-gray: #f8f9fa;
+            --dark-gray: #6c757d;
+            --white: #ffffff;
+            --black: #000000;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --purple: #9b59b6;
+            --pink: #e91e63;
+            --cyan: #00bcd4;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            color: var(--secondary-color);
+            overflow-x: hidden;
+        }
+        /* View-specific styles */
+        body[data-view="products"] .hero,
+        body[data-view="products"] .stats,
+        body[data-view="products"] .features,
+        body[data-view="products"] .testimonials,
+        body[data-view="products"] footer {
+            display: none !important;
+        }
+        body[data-view="products"] .products {
+            padding: 40px 0;
+            display: block !important;
+        }
+        /* Products section hidden by default */
+        .products {
+            padding: 100px 0;
+            position: relative;
+            display: none;
+        }
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+            position: static;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .top-bar {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 14px;
+            position: relative;
+            /* overflow: hidden KALDIRILDI — dil menüsü için */
+        }
+        .top-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .top-bar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            position: relative;
+            z-index: 2;
+        }
+        .top-bar-left a {
+            color: var(--white);
+            text-decoration: none;
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+        .top-bar-left a:hover {
+            color: var(--primary-color);
+            transform: translateX(3px);
+        }
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .top-bar-right a {
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .top-bar-right a:hover {
+            color: var(--primary-color);
+        }
+        .language-selector {
+            position: relative;
+            display: inline-block;
+        }
+        .language-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            min-width: 200px;
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        .language-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .language-dropdown a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .language-dropdown a:hover {
+            background: var(--light-gray);
+            color: var(--primary-color);
+            padding-left: 25px;
+        }
+        .flag {
+            width: 24px;
+            text-align: center;
+            font-size: 16px;
+        }
+        .main-header {
+            padding: 20px 0;
+        }
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo span {
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+        .logo-icon {
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 40px;
+            position: relative;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 14px 25px;
+            border: 2px solid #e1e1e1;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .search-bar input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+        }
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .search-bar button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
+        }
+        .header-icons {
+            display: flex;
+            gap: 25px;
+            position: relative;
+        }
+        .header-icon {
+            position: relative;
+            font-size: 22px;
+            color: var(--secondary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .header-icon:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            padding: 15px 0;
+            justify-content: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a2530 0%, #0d1b2a 100%);
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,107,0,0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(52,152,219,0.1) 0%, transparent 40%);
+            z-index: 1;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 30px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ffffff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .cta-button {
+            padding: 16px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            z-index: -1;
+            transition: all 0.4s ease;
+        }
+        .primary-cta {
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.3);
+        }
+        .primary-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 0, 0.4);
+        }
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        .section-title h2 {
+            font-size: 48px;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+        .section-title p {
+            color: var(--dark-gray);
+            font-size: 20px;
+            max-width: 700px;
+            margin: 20px auto 0;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        .products-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            padding: 0 30px;
+        }
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        .product-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .product-image {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        .product-info {
+            padding: 25px;
+        }
+        .product-info h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+        .product-info p {
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        .product-price {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .product-price span {
+            font-size: 16px;
+            color: var(--dark-gray);
+            font-weight: 400;
+            text-decoration: line-through;
+        }
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .wishlist-button {
+            width: 45px;
+            height: 45px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 12px;
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .wishlist-button:hover {
+            background: var(--pink);
+            color: white;
+            transform: translateY(-2px);
+        }
+        /* Delete button on product */
+        .delete-product {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--danger);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 3;
+        }
+        .product-card:hover .delete-product {
+            opacity: 1;
+        }
+        /* Features Section */
+        .features {
+            background: var(--white);
+            padding: 100px 0;
+            position: relative;
+        }
+        .features-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            padding: 0 30px;
+        }
+        .feature-card {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(248,249,250,0.9));
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        .feature-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 36px;
+            box-shadow: 0 10px 25px rgba(255, 107, 0, 0.3);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .feature-card h3 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+        .feature-card p {
+            color: var(--dark-gray);
+            line-height: 1.7;
+            font-weight: 300;
+            font-size: 16px;
+        }
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        .testimonials-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            padding: 0 30px;
+        }
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 80px;
+            color: var(--primary-color);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        .testimonial-content {
+            margin-top: 20px;
+            color: var(--dark-gray);
+            line-height: 1.7;
+            font-style: italic;
+            font-weight: 300;
+            font-size: 16px;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 30px;
+            gap: 15px;
+        }
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        .author-info h4 {
+            font-size: 18px;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .author-info p {
+            color: var(--dark-gray);
+            font-size: 14px;
+            font-weight: 300;
+        }
+        .rating {
+            color: var(--warning);
+            margin-top: 5px;
+        }
+        /* Stats Section */
+        .stats {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            padding: 0 30px;
+        }
+        .stat-item {
+            padding: 20px;
+        }
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            animation: counter 2s ease-out;
+        }
+        .stat-label {
+            font-size: 18px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        @keyframes counter {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 80px 0 40px;
+            position: relative;
+        }
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 50px;
+            padding: 0 30px;
+        }
+        .footer-column h4 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            position: relative;
+            font-weight: 700;
+        }
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-gradient);
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 300;
+        }
+        .footer-column ul li a:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+        .footer-column ul li a i {
+            font-size: 12px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .footer-column ul li a:hover i {
+            opacity: 1;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .social-link:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 60px;
+            border-top: 1px solid #34495e;
+            margin-top: 60px;
+            color: #bdc3c7;
+            font-weight: 300;
+            font-size: 14px;
+        }
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .close:hover {
+            color: black;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.3);
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .login-link:hover {
+            color: var(--dark-accent);
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .top-bar-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .search-bar {
+                margin: 15px 0;
+                max-width: 100%;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .section-title h2 {
+                font-size: 36px;
+            }
+            .products-grid, .features-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            .section-title h2 {
+                font-size: 28px;
+            }
+            .header-icons {
+                gap: 15px;
+            }
+            .language-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+            .flag {
+                width: 20px;
+                font-size: 14px;
+            }
+            .cta-button {
+                padding: 14px 30px;
+                font-size: 16px;
+            }
+        }
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* User Profile Dropdown */
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            min-width: 200px;
+            z-index: 1002;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .user-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .user-dropdown a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .user-dropdown a:hover {
+            background: var(--light-gray);
+        }
+        /* Admin Add Button */
+        .add-product-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 5px 20px rgba(255,107,0,0.4);
+            cursor: pointer;
+            z-index: 999;
+            display: none;
+        }
+        .add-product-btn.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body data-view="home">
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="top-bar-left">
+                <a href="#"><i class="fas fa-phone"></i> +1-800-CREALITY</a>
+                <a href="#"><i class="fas fa-envelope"></i> support@creality.com</a>
+                <a href="#"><i class="fas fa-shipping-fast"></i> Free Shipping Worldwide</a>
+            </div>
+            <div class="top-bar-right">
+                <div class="language-selector">
+                    <button class="language-btn" id="languageBtn">
+                        <span class="flag">🌐</span>
+                        <span id="currentLanguage">English</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="language-dropdown" id="languageDropdown">
+                        <a href="#" data-lang="en" data-flag="🇺🇸" data-name="English">
+                            <span class="flag">🇺🇸</span> English
+                        </a>
+                        <a href="#" data-lang="tr" data-flag="🇹🇷" data-name="Türkçe">
+                            <span class="flag">🇹🇷</span> Türkçe
+                        </a>
+                        <a href="#" data-lang="es" data-flag="🇪🇸" data-name="Español">
+                            <span class="flag">🇪🇸</span> Español
+                        </a>
+                        <a href="#" data-lang="fr" data-flag="🇫🇷" data-name="Français">
+                            <span class="flag">🇫🇷</span> Français
+                        </a>
+                        <a href="#" data-lang="ru" data-flag="🇷🇺" data-name="Русский">
+                            <span class="flag">🇷🇺</span> Русский
+                        </a>
+                    </div>
+                </div>
+                <a href="#" id="accountLink"><i class="fas fa-user"></i> My Account</a>
+                <a href="#"><i class="fas fa-heart"></i> Wishlist</a>
+                <a href="#"><i class="fas fa-truck"></i> Order Tracking</a>
+            </div>
+        </div>
+    </div>
+    <!-- Main Header -->
+    <header>
+        <div class="main-header">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-cube logo-icon"></i>
+                    CREALITY
+                </a>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search 3D models, printers, and accessories...">
+                    <button><i class="fas fa-search"></i> Search</button>
+                </div>
+                <div class="header-icons">
+                    <div class="header-icon" id="userProfile">
+                        <i class="fas fa-user"></i>
+                        <div class="user-dropdown" id="userDropdown"></div>
+                    </div>
+                    <div class="header-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home" data-view="home">Home</a></li>
+                <li><a href="#products" data-view="products">Products</a></li>
+                <li><a href="#printers">3D Printers</a></li>
+                <li><a href="#models">3D Models</a></li>
+                <li><a href="#filaments">Filaments</a></li>
+                <li><a href="#marketplace">Marketplace</a></li>
+                <li><a href="#support">Support</a></li>
+                <li><a href="#community">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 id="hero-title">Revolutionize Your 3D Printing Experience</h1>
+            <p id="hero-desc">Discover the world's most innovative marketplace for 3D printing solutions, premium models, and cutting-edge technology designed for creators, engineers, and makers worldwide.</p>
+            <div class="hero-buttons">
+                <button class="cta-button primary-cta" id="exploreMarketplace">Explore Marketplace</button>
+            </div>
+        </div>
+    </section>
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number" data-count="50000">0</div>
+                <div class="stat-label" id="label-models">3D Models</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="250000">0</div>
+                <div class="stat-label" id="label-users">Happy Users</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="120">0</div>
+                <div class="stat-label" id="label-countries">Countries</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="99">0</div>
+                <div class="stat-label" id="label-satisfaction">Satisfaction %</div>
+            </div>
+        </div>
+    </section>
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="section-title">
+            <h2 id="products-title">Featured Products & Models</h2>
+            <p id="products-desc">Explore our curated collection of premium 3D printers, models, and accessories</p>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Ürünler JS ile yüklenecek -->
+        </div>
+    </section>
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-title">
+            <h2 id="features-title">Why Choose CREALITY?</h2>
+            <p id="features-desc">We're committed to providing the ultimate 3D printing experience</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3 id="feat1">Innovation First</h3>
+                <p id="feat1-desc">Constantly pushing the boundaries of 3D printing technology with cutting-edge features and premium quality standards.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 id="feat2">Quality Guaranteed</h3>
+                <p id="feat2-desc">Rigorous quality control ensures every product and model meets our highest standards for excellence.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 id="feat3">24/7 Premium Support</h3>
+                <p id="feat3-desc">Dedicated customer support team ready to help you anytime, anywhere with expert assistance.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3 id="feat4">Global Marketplace</h3>
+                <p id="feat4-desc">Connect with creators worldwide and access the largest collection of premium 3D models.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <h3 id="feat5">Premium Certification</h3>
+                <p id="feat5-desc">All models are professionally reviewed and certified for print quality and design excellence.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3 id="feat6">Seamless Integration</h3>
+                <p id="feat6-desc">Perfect compatibility with all major 3D printing software and hardware platforms.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-title">
+            <h2 id="testimonials-title">What Our Creators Say</h2>
+            <p id="testimonials-desc">Join thousands of satisfied customers who trust CREALITY for their 3D printing needs</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-content" id="testimonial1">
+                    CREALITY has completely transformed my 3D printing business. The quality of models and customer support is unmatched!
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AS</div>
+                    <div class="author-info">
+                        <h4>Aysun Səfərli</h4>
+                        <p>CEO</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-content" id="testimonial2">
+                    As a hobbyist, I've never found such a comprehensive marketplace. The models are incredible and the community is amazing!
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">ES</div>
+                    <div class="author-info">
+                        <h4>Elmir Seyidov</h4>
+                        <p>CEO</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> 3D Printers</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Resin Printers</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Filaments</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Accessories</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> 3D Models</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> New Arrivals</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Marketplace</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Browse Models</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Premium Certification</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Creator Program</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Model Requests</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> User Manuals</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Warranty</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Returns</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Live Chat</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Press</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Partners</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Investors</a></li>
+                </ul>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 CREALITY. All rights reserved. | Designed with ❤️ for 3D Printing Enthusiasts Worldwide</p>
+        </div>
+    </footer>
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeLogin">&times;</span>
+            <h2 style="text-align: center; margin-bottom: 25px; color: var(--secondary-color);" id="login-title">Sign In to Your Account</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email" id="email-label">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password" id="password-label">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="submit-btn" id="login-submit">Sign In</button>
+            </form>
+            <a href="#" class="login-link" id="showRegister">Don't have an account? Register</a>
+        </div>
+    </div>
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeRegister">&times;</span>
+            <h2 style="text-align: center; margin-bottom: 25px; color: var(--secondary-color);" id="register-title">Create Your Account</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="firstName" id="fname-label">First Name</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName" id="lname-label">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail" id="reg-email-label">Email Address</label>
+                    <input type="email" id="regEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword" id="reg-pass-label">Password</label>
+                    <input type="password" id="regPassword" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword" id="confirm-pass-label">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                <button type="submit" class="submit-btn" id="register-submit">Create Account</button>
+            </form>
+            <a href="#" class="login-link" id="showLogin">Already have an account? Sign In</a>
+        </div>
+    </div>
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeAddProduct">&times;</span>
+            <h2 style="text-align: center; margin-bottom: 25px; color: var(--secondary-color);">Add New Product</h2>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Price ($)</label>
+                    <input type="number" id="productPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="productDesc">Description</label>
+                    <textarea id="productDesc" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productImage">Image URL</label>
+                    <input type="url" id="productImage" placeholder="https://example.com/image.jpg" required>
+                </div>
+                <div class="form-group">
+                    <label for="productBadge">Badge</label>
+                    <select id="productBadge">
+                        <option value="">None</option>
+                        <option value="BEST SELLER">BEST SELLER</option>
+                        <option value="NEW">NEW</option>
+                        <option value="PREMIUM">PREMIUM</option>
+                        <option value="TRENDING">TRENDING</option>
+                        <option value="EXCLUSIVE">EXCLUSIVE</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Add Product</button>
+            </form>
+        </div>
+    </div>
+    <!-- Admin Add Product Button -->
+    <div class="add-product-btn" id="addProductBtn">+</div>
+    <script>
+        // Çeviri sözlüğü
+        const translations = {
+            en: {
+                heroTitle: "Revolutionize Your 3D Printing Experience",
+                heroDesc: "Discover the world's most innovative marketplace for 3D printing solutions, premium models, and cutting-edge technology designed for creators, engineers, and makers worldwide.",
+                productsTitle: "Featured Products & Models",
+                productsDesc: "Explore our curated collection of premium 3D printers, models, and accessories",
+                featuresTitle: "Why Choose CREALITY?",
+                featuresDesc: "We're committed to providing the ultimate 3D printing experience",
+                testimonialsTitle: "What Our Creators Say",
+                testimonialsDesc: "Join thousands of satisfied customers who trust CREALITY for their 3D printing needs",
+                labelModels: "3D Models",
+                labelUsers: "Happy Users",
+                labelCountries: "Countries",
+                labelSatisfaction: "Satisfaction %",
+                feat1: "Innovation First",
+                feat1Desc: "Constantly pushing the boundaries of 3D printing technology with cutting-edge features and premium quality standards.",
+                feat2: "Quality Guaranteed",
+                feat2Desc: "Rigorous quality control ensures every product and model meets our highest standards for excellence.",
+                feat3: "24/7 Premium Support",
+                feat3Desc: "Dedicated customer support team ready to help you anytime, anywhere with expert assistance.",
+                feat4: "Global Marketplace",
+                feat4Desc: "Connect with creators worldwide and access the largest collection of premium 3D models.",
+                feat5: "Premium Certification",
+                feat5Desc: "All models are professionally reviewed and certified for print quality and design excellence.",
+                feat6: "Seamless Integration",
+                feat6Desc: "Perfect compatibility with all major 3D printing software and hardware platforms.",
+                testimonial1: "CREALITY has completely transformed my 3D printing business. The quality of models and customer support is unmatched!",
+                testimonial2: "As a hobbyist, I've never found such a comprehensive marketplace. The models are incredible and the community is amazing!",
+                loginTitle: "Sign In to Your Account",
+                emailLabel: "Email Address",
+                passwordLabel: "Password",
+                loginSubmit: "Sign In",
+                registerTitle: "Create Your Account",
+                fnameLabel: "First Name",
+                lnameLabel: "Last Name",
+                regEmailLabel: "Email Address",
+                regPassLabel: "Password",
+                confirmPassLabel: "Confirm Password",
+                registerSubmit: "Create Account"
+            },
+            tr: {
+                heroTitle: "3D Baskı Deneyiminizi Devrimleştirin",
+                heroDesc: "Yaratıcılar, mühendisler ve üreticiler için tasarlanmış, dünya çapında en yenilikçi 3D baskı çözümleri, premium modeller ve ileri teknolojiye sahip pazaryerini keşfedin.",
+                productsTitle: "Öne Çıkan Ürünler ve Modeller",
+                productsDesc: "Premium 3D yazıcılar, modeller ve aksesuarlardan oluşan özenle seçilmiş koleksiyonumuzu keşfedin",
+                featuresTitle: "Neden CREALITY?",
+                featuresDesc: "En iyi 3D baskı deneyimini sunmaya kararlıyız",
+                testimonialsTitle: "Yaratıcılarımız Ne Diyor?",
+                testimonialsDesc: "3D baskı ihtiyaçları için CREALITY'ye güvenen binlerce memnun müşterimize katılın",
+                labelModels: "3D Model",
+                labelUsers: "Mutlu Kullanıcı",
+                labelCountries: "Ülke",
+                labelSatisfaction: "Memnuniyet %",
+                feat1: "Yenilik Öncelikli",
+                feat1Desc: "Kesintisiz olarak 3D baskı teknolojisinin sınırlarını zorluyoruz.",
+                feat2: "Kalite Garantili",
+                feat2Desc: "Her ürün ve modelin mükemmelliğe ulaşmasını sağlıyoruz.",
+                feat3: "7/24 Premium Destek",
+                feat3Desc: "Uzman ekibimiz her zaman size yardımcı olmaya hazır.",
+                feat4: "Küresel Pazar",
+                feat4Desc: "Dünya çapındaki yaratıcılarla bağlantı kurun.",
+                feat5: "Premium Sertifikalı",
+                feat5Desc: "Tüm modeller baskı kalitesi ve tasarım mükemmelliği için profesyonelce incelenir.",
+                feat6: "Sorunsuz Entegrasyon",
+                feat6Desc: "Tüm büyük 3D yazdırma yazılım ve donanımlarıyla uyumludur.",
+                testimonial1: "CREALITY, 3D baskı işimi tamamen dönüştürdü. Model kalitesi ve müşteri desteği eşsiz!",
+                testimonial2: "Hobici olarak bu kadar kapsamlı bir pazaryeri hiç görmedim. Modeller harika ve topluluk muhteşem!",
+                loginTitle: "Hesabınıza Giriş Yapın",
+                emailLabel: "E-posta Adresi",
+                passwordLabel: "Şifre",
+                loginSubmit: "Giriş Yap",
+                registerTitle: "Hesap Oluşturun",
+                fnameLabel: "Ad",
+                lnameLabel: "Soyad",
+                regEmailLabel: "E-posta Adresi",
+                regPassLabel: "Şifre",
+                confirmPassLabel: "Şifreyi Onayla",
+                registerSubmit: "Hesap Oluştur"
+            },
+            es: {
+                heroTitle: "Revoluciona tu experiencia de impresión 3D",
+                heroDesc: "Descubre el marketplace más innovador del mundo para soluciones de impresión 3D, modelos premium y tecnología de vanguardia diseñada para creadores, ingenieros y fabricantes en todo el mundo.",
+                productsTitle: "Productos y Modelos Destacados",
+                productsDesc: "Explora nuestra colección seleccionada de impresoras 3D premium, modelos y accesorios",
+                featuresTitle: "¿Por qué elegir CREALITY?",
+                featuresDesc: "Estamos comprometidos a ofrecer la mejor experiencia de impresión 3D",
+                testimonialsTitle: "Lo que dicen nuestros creadores",
+                testimonialsDesc: "Únete a miles de clientes satisfechos que confían en CREALITY",
+                labelModels: "Modelos 3D",
+                labelUsers: "Usuarios Felices",
+                labelCountries: "Países",
+                labelSatisfaction: "Satisfacción %",
+                feat1: "Innovación Primero",
+                feat1Desc: "Empujando constantemente los límites de la tecnología de impresión 3D.",
+                feat2: "Calidad Garantizada",
+                feat2Desc: "Control de calidad riguroso para estándares de excelencia.",
+                feat3: "Soporte Premium 24/7",
+                feat3Desc: "Equipo de soporte dedicado listo para ayudarte en cualquier momento.",
+                feat4: "Marketplace Global",
+                feat4Desc: "Conéctate con creadores de todo el mundo.",
+                feat5: "Certificación Premium",
+                feat5Desc: "Todos los modelos son revisados profesionalmente.",
+                feat6: "Integración Perfecta",
+                feat6Desc: "Compatibilidad perfecta con todo el software y hardware principal.",
+                testimonial1: "¡CREALITY ha transformado completamente mi negocio de impresión 3D!",
+                testimonial2: "Como aficionado, nunca había encontrado un marketplace tan completo.",
+                loginTitle: "Inicia Sesión en tu Cuenta",
+                emailLabel: "Correo Electrónico",
+                passwordLabel: "Contraseña",
+                loginSubmit: "Iniciar Sesión",
+                registerTitle: "Crea tu Cuenta",
+                fnameLabel: "Nombre",
+                lnameLabel: "Apellido",
+                regEmailLabel: "Correo Electrónico",
+                regPassLabel: "Contraseña",
+                confirmPassLabel: "Confirmar Contraseña",
+                registerSubmit: "Crear Cuenta"
+            },
+            fr: {
+                heroTitle: "Révolutionnez votre expérience d'impression 3D",
+                heroDesc: "Découvrez la marketplace la plus innovante au monde pour les solutions d'impression 3D, les modèles premium et la technologie de pointe conçue pour les créateurs, ingénieurs et makers du monde entier.",
+                productsTitle: "Produits et Modèles en Vedette",
+                productsDesc: "Explorez notre collection soigneusement sélectionnée d'imprimantes 3D premium, de modèles et d'accessoires",
+                featuresTitle: "Pourquoi choisir CREALITY ?",
+                featuresDesc: "Nous nous engageons à offrir l'expérience d'impression 3D ultime",
+                testimonialsTitle: "Ce que disent nos créateurs",
+                testimonialsDesc: "Rejoignez des milliers de clients satisfaits qui font confiance à CREALITY",
+                labelModels: "Modèles 3D",
+                labelUsers: "Utilisateurs Heureux",
+                labelCountries: "Pays",
+                labelSatisfaction: "Satisfaction %",
+                feat1: "Innovation d'abord",
+                feat1Desc: "Repousser constamment les limites de la technologie d'impression 3D.",
+                feat2: "Qualité Garantie",
+                feat2Desc: "Contrôle qualité rigoureux pour des standards d'excellence.",
+                feat3: "Support Premium 24/7",
+                feat3Desc: "Équipe de support dédiée prête à vous aider à tout moment.",
+                feat4: "Marché Mondial",
+                feat4Desc: "Connectez-vous avec des créateurs du monde entier.",
+                feat5: "Certification Premium",
+                feat5Desc: "Tous les modèles sont examinés professionnellement.",
+                feat6: "Intégration Transparente",
+                feat6Desc: "Compatibilité parfaite avec tous les logiciels et matériels principaux.",
+                testimonial1: "CREALITY a complètement transformé mon entreprise d'impression 3D !",
+                testimonial2: "En tant qu'amateur, je n'avais jamais trouvé un marketplace aussi complet.",
+                loginTitle: "Connectez-vous à votre compte",
+                emailLabel: "Adresse e-mail",
+                passwordLabel: "Mot de passe",
+                loginSubmit: "Se Connecter",
+                registerTitle: "Créez votre compte",
+                fnameLabel: "Prénom",
+                lnameLabel: "Nom",
+                regEmailLabel: "Adresse e-mail",
+                regPassLabel: "Mot de passe",
+                confirmPassLabel: "Confirmer le mot de passe",
+                registerSubmit: "Créer un compte"
+            },
+            ru: {
+                heroTitle: "Революционизируйте свой опыт 3D-печати",
+                heroDesc: "Откройте для себя самый инновационный маркетплейс в мире для решений в области 3D-печати, премиальных моделей и передовых технологий, созданных для творцов, инженеров и мастеров по всему миру.",
+                productsTitle: "Рекомендуемые товары и модели",
+                productsDesc: "Ознакомьтесь с нашей тщательно подобранной коллекцией премиальных 3D-принтеров, моделей и аксессуаров",
+                featuresTitle: "Почему стоит выбрать CREALITY?",
+                featuresDesc: "Мы стремимся обеспечить наилучший опыт 3D-печати",
+                testimonialsTitle: "Что говорят наши авторы",
+                testimonialsDesc: "Присоединяйтесь к тысячам довольных клиентов, которые доверяют CREALITY",
+                labelModels: "3D-модели",
+                labelUsers: "Довольные пользователи",
+                labelCountries: "Страны",
+                labelSatisfaction: "Удовлетворенность %",
+                feat1: "Инновации в приоритете",
+                feat1Desc: "Постоянно расширяем границы технологий 3D-печати.",
+                feat2: "Гарантированное качество",
+                feat2Desc: "Строгий контроль качества для достижения высочайших стандартов.",
+                feat3: "Круглосуточная поддержка",
+                feat3Desc: "Команда поддержки всегда готова помочь вам.",
+                feat4: "Глобальный маркетплейс",
+                feat4Desc: "Связывайтесь с творцами со всего мира.",
+                feat5: "Премиальная сертификация",
+                feat5Desc: "Все модели профессионально проверяются.",
+                feat6: "Бесшовная интеграция",
+                feat6Desc: "Идеальная совместимость со всем основным ПО и оборудованием.",
+                testimonial1: "CREALITY полностью преобразил мой бизнес по 3D-печати!",
+                testimonial2: "Как любитель, я никогда не находил такого полного маркетплейса.",
+                loginTitle: "Войдите в свой аккаунт",
+                emailLabel: "Адрес электронной почты",
+                passwordLabel: "Пароль",
+                loginSubmit: "Войти",
+                registerTitle: "Создайте аккаунт",
+                fnameLabel: "Имя",
+                lnameLabel: "Фамилия",
+                regEmailLabel: "Адрес электронной почты",
+                regPassLabel: "Пароль",
+                confirmPassLabel: "Подтвердите пароль",
+                registerSubmit: "Создать аккаунт"
+            }
+        };
+
+        // Başlangıç ürünleri
+        let products = [
+            {
+                id: 'ender3v2',
+                name: 'Ender 3 V2 Neo',
+                price: 249,
+                originalPrice: 299,
+                desc: 'Advanced 3D printer with silent motherboard, glass bed, and intuitive UI with upgraded features.',
+                image: 'https://placehold.co/300x220/ff6b00/ffffff?text=Ender+3+V2+Neo',
+                badge: 'BEST SELLER'
+            },
+            {
+                id: 'cr10smart',
+                name: 'CR-10 Smart Pro',
+                price: 499,
+                originalPrice: 599,
+                desc: 'Large format printer with auto bed leveling, direct drive extruder, and smart features.',
+                image: 'https://placehold.co/300x220/3498db/ffffff?text=CR-10+Smart+Pro',
+                badge: 'NEW'
+            },
+            {
+                id: 'dragondragon',
+                name: 'Dragon Citadel 3D Model',
+                price: 24.99,
+                desc: 'Highly detailed fantasy castle with dragon, perfect for tabletop gaming and display.',
+                image: 'https://placehold.co/300x220/9b59b6/ffffff?text=Dragon+Citadel',
+                badge: 'PREMIUM'
+            },
+            {
+                id: 'cyberpunk',
+                name: 'Cyberpunk City Model',
+                price: 19.99,
+                desc: 'Futuristic cityscape with neon lights, perfect for dioramas and creative projects.',
+                image: 'https://placehold.co/300x220/e91e63/ffffff?text=Cyberpunk+City',
+                badge: 'TRENDING'
+            },
+            {
+                id: 'plaplus',
+                name: 'Premium PLA+ Filament',
+                price: 22.99,
+                originalPrice: 29.99,
+                desc: 'High-quality filament with enhanced strength and smooth finish, 1kg spool.',
+                image: 'https://placehold.co/300x220/27ae60/ffffff?text=Premium+PLA%2B',
+                badge: 'EXCLUSIVE'
+            }
+        ];
+
+        // Mock user data storage
+        let users = JSON.parse(localStorage.getItem('crealityUsers')) || [];
+        let currentUser = null;
+
+        // Admin hesaplarını kontrol et
+        const adminEmails = ['seyidov@gmail.com', 'seferova@gmail.com'];
+        const adminPassword = 'nirRu9-jitmoc-fejvuk';
+        adminEmails.forEach(email => {
+            if (!users.some(u => u.email === email)) {
+                users.push({
+                    firstName: email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1),
+                    lastName: "",
+                    email: email,
+                    password: adminPassword,
+                    isAdmin: true
+                });
+            }
+        });
+        localStorage.setItem('crealityUsers', JSON.stringify(users));
+
+        // Loading screen
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+                applyTranslations();
+                renderProducts();
+            }, 1500);
+        });
+
+        function applyTranslations(lang = 'en') {
+            const t = translations[lang];
+            if (!t) return;
+
+            document.getElementById('hero-title').textContent = t.heroTitle;
+            document.getElementById('hero-desc').textContent = t.heroDesc;
+            document.getElementById('products-title').textContent = t.productsTitle;
+            document.getElementById('products-desc').textContent = t.productsDesc;
+            document.getElementById('features-title').textContent = t.featuresTitle;
+            document.getElementById('features-desc').textContent = t.featuresDesc;
+            document.getElementById('testimonials-title').textContent = t.testimonialsTitle;
+            document.getElementById('testimonials-desc').textContent = t.testimonialsDesc;
+            document.getElementById('label-models').textContent = t.labelModels;
+            document.getElementById('label-users').textContent = t.labelUsers;
+            document.getElementById('label-countries').textContent = t.labelCountries;
+            document.getElementById('label-satisfaction').textContent = t.labelSatisfaction;
+            document.getElementById('feat1').textContent = t.feat1;
+            document.getElementById('feat1-desc').textContent = t.feat1Desc;
+            document.getElementById('feat2').textContent = t.feat2;
+            document.getElementById('feat2-desc').textContent = t.feat2Desc;
+            document.getElementById('feat3').textContent = t.feat3;
+            document.getElementById('feat3-desc').textContent = t.feat3Desc;
+            document.getElementById('feat4').textContent = t.feat4;
+            document.getElementById('feat4-desc').textContent = t.feat4Desc;
+            document.getElementById('feat5').textContent = t.feat5;
+            document.getElementById('feat5-desc').textContent = t.feat5Desc;
+            document.getElementById('feat6').textContent = t.feat6;
+            document.getElementById('feat6-desc').textContent = t.feat6Desc;
+            document.getElementById('testimonial1').textContent = t.testimonial1;
+            document.getElementById('testimonial2').textContent = t.testimonial2;
+            document.getElementById('login-title').textContent = t.loginTitle;
+            document.getElementById('email-label').textContent = t.emailLabel;
+            document.getElementById('password-label').textContent = t.passwordLabel;
+            document.getElementById('login-submit').textContent = t.loginSubmit;
+            document.getElementById('register-title').textContent = t.registerTitle;
+            document.getElementById('fname-label').textContent = t.fnameLabel;
+            document.getElementById('lname-label').textContent = t.lnameLabel;
+            document.getElementById('reg-email-label').textContent = t.regEmailLabel;
+            document.getElementById('reg-pass-label').textContent = t.regPassLabel;
+            document.getElementById('confirm-pass-label').textContent = t.confirmPassLabel;
+            document.getElementById('register-submit').textContent = t.registerSubmit;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.desc}</p>
+                        <div class="product-price">
+                            $${product.price.toFixed(2)}
+                            ${product.originalPrice ? ` <span>$${product.originalPrice}</span>` : ''}
+                        </div>
+                        <div class="product-actions">
+                            <button class="wishlist-button"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                    ${currentUser && currentUser.isAdmin ? `<div class="delete-product" data-id="${product.id}"><i class="fas fa-trash"></i></div>` : ''}
+                `;
+                grid.appendChild(card);
+            });
+
+            // Silme butonları
+            if (currentUser && currentUser.isAdmin) {
+                document.querySelectorAll('.delete-product').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        products = products.filter(p => p.id !== id);
+                        renderProducts();
+                        updateUI();
+                    });
+                });
+            }
+
+            // Wishlist butonları
+            document.querySelectorAll('.wishlist-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        icon.style.color = '#e91e63';
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        icon.style.color = '';
+                    }
+                });
+            });
+        }
+
+        function updateUI() {
+            const accountLink = document.getElementById('accountLink');
+            const userProfile = document.getElementById('userProfile');
+            const addProductBtn = document.getElementById('addProductBtn');
+
+            if (currentUser) {
+                accountLink.innerHTML = `<i class="fas fa-user"></i> ${currentUser.firstName}`;
+                userProfile.innerHTML = `
+                    <i class="fas fa-user"></i>
+                    <div class="user-dropdown" id="userDropdown"></div>
+                `;
+                const dropdown = document.getElementById('userDropdown');
+                dropdown.innerHTML = '';
+                if (currentUser.isAdmin) {
+                    const changePass = document.createElement('a');
+                    changePass.href = '#';
+                    changePass.textContent = 'Change Password';
+                    changePass.onclick = (e) => {
+                        e.preventDefault();
+                        alert('Password change functionality would go here.');
+                    };
+                    dropdown.appendChild(changePass);
+                }
+                const logout = document.createElement('a');
+                logout.href = '#';
+                logout.textContent = 'Logout';
+                logout.onclick = (e) => {
+                    e.preventDefault();
+                    currentUser = null;
+                    updateUI();
+                };
+                dropdown.appendChild(logout);
+            } else {
+                accountLink.innerHTML = '<i class="fas fa-user"></i> My Account';
+                userProfile.innerHTML = '<i class="fas fa-user"></i>';
+            }
+
+            // Show/hide add product button
+            const isProductsView = document.body.getAttribute('data-view') === 'products';
+            if (currentUser && currentUser.isAdmin && isProductsView) {
+                addProductBtn.classList.add('show');
+            } else {
+                addProductBtn.classList.remove('show');
+            }
+        }
+
+        // Stats counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.ceil(current).toLocaleString();
+                    }
+                }, 16);
+            });
+        }
+
+        const statsSection = document.querySelector('.stats');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        observer.observe(statsSection);
+
+        // Language selector
+        const languageBtn = document.getElementById('languageBtn');
+        const languageDropdown = document.getElementById('languageDropdown');
+        const currentLanguageEl = document.getElementById('currentLanguage');
+
+        languageBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            languageDropdown.classList.toggle('show');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!languageBtn.contains(e.target) && !languageDropdown.contains(e.target)) {
+                languageDropdown.classList.remove('show');
+            }
+        });
+
+        languageDropdown.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A' || e.target.closest('a')) {
+                e.preventDefault();
+                const link = e.target.closest('a');
+                const lang = link.getAttribute('data-lang');
+                const flag = link.getAttribute('data-flag');
+                const name = link.getAttribute('data-name');
+                currentLanguageEl.textContent = name;
+                languageBtn.querySelector('.flag').textContent = flag;
+                languageDropdown.classList.remove('show');
+                applyTranslations(lang);
+            }
+        });
+
+        // Search
+        const searchInput = document.querySelector('.search-bar input');
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const query = this.value.trim();
+                if (query) {
+                    alert(`Searching for: "${query}"`);
+                    this.value = '';
+                }
+            }
+        });
+
+        // VIEW SWITCHING LOGIC
+        document.querySelectorAll('nav a[data-view]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const view = this.getAttribute('data-view');
+                document.body.setAttribute('data-view', view);
+                if (view === 'home') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                updateUI();
+            });
+        });
+
+        document.getElementById('exploreMarketplace').addEventListener('click', function() {
+            document.body.setAttribute('data-view', 'products');
+            updateUI();
+        });
+
+        // Add Product Button
+        document.getElementById('addProductBtn').addEventListener('click', function() {
+            if (currentUser && currentUser.isAdmin) {
+                document.getElementById('addProductModal').style.display = 'block';
+            }
+        });
+
+        // Add Product Form
+        document.getElementById('addProductForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('productName').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const desc = document.getElementById('productDesc').value;
+            const image = document.getElementById('productImage').value;
+            const badge = document.getElementById('productBadge').value;
+
+            const newProduct = {
+                id: 'prod_' + Date.now(),
+                name,
+                price,
+                desc,
+                image,
+                badge: badge || null
+            };
+
+            products.push(newProduct);
+            renderProducts();
+            document.getElementById('addProductModal').style.display = 'none';
+            this.reset();
+            alert('Product added successfully!');
+        });
+
+        // Close modals
+        document.getElementById('closeAddProduct').onclick = () => {
+            document.getElementById('addProductModal').style.display = 'none';
+        };
+
+        window.onclick = function(e) {
+            if (e.target === document.getElementById('addProductModal')) {
+                document.getElementById('addProductModal').style.display = 'none';
+            }
+        };
+
+        // User Profile Dropdown Toggle
+        document.getElementById('userProfile').addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (currentUser) {
+                const dropdown = document.getElementById('userDropdown');
+                dropdown.classList.toggle('show');
+            } else {
+                document.getElementById('loginModal').style.display = 'block';
+            }
+        });
+
+        // Close dropdown when clicking elsewhere
+        document.addEventListener('click', function() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.remove('show');
+        });
+
+        // Modal functionality
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const closeLogin = document.getElementById('closeLogin');
+        const closeRegister = document.getElementById('closeRegister');
+        const showRegister = document.getElementById('showRegister');
+        const showLogin = document.getElementById('showLogin');
+
+        closeLogin.addEventListener('click', () => loginModal.style.display = 'none');
+        closeRegister.addEventListener('click', () => registerModal.style.display = 'none');
+        showRegister.addEventListener('click', function(e) {
+            e.preventDefault();
+            loginModal.style.display = 'none';
+            registerModal.style.display = 'block';
+        });
+        showLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            registerModal.style.display = 'none';
+            loginModal.style.display = 'block';
+        });
+
+        window.addEventListener('click', function(e) {
+            if (e.target === loginModal) loginModal.style.display = 'none';
+            if (e.target === registerModal) registerModal.style.display = 'none';
+        });
+
+        // Login form
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                currentUser = user;
+                updateUI();
+                loginModal.style.display = 'none';
+                alert('Login successful!');
+            } else {
+                alert('Invalid email or password!');
+            }
+        });
+
+        // Register form
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            if (users.find(u => u.email === email)) {
+                alert('Email already registered!');
+                return;
+            }
+            const newUser = { firstName, lastName, email, password, isAdmin: false };
+            users.push(newUser);
+            localStorage.setItem('crealityUsers', JSON.stringify(users));
+            currentUser = newUser;
+            updateUI();
+            registerModal.style.display = 'none';
+            alert('Registration successful!');
+        });
+    </script>
+</body>
+</html>
